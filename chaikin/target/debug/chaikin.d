@@ -1,1 +1,0 @@
-/home/msarar/Desktop/Chaikin/chaikin/target/debug/chaikin: /home/msarar/Desktop/Chaikin/chaikin/src/canvas.rs /home/msarar/Desktop/Chaikin/chaikin/src/chaikin.rs /home/msarar/Desktop/Chaikin/chaikin/src/main.rs
