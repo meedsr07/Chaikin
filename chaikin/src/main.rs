@@ -20,6 +20,9 @@ async fn main() {
 
     let mut timer = 0.0;
 
+    // Lines stay hidden until the user presses ENTER.
+    let mut show_lines = false;
+
     let mut dragged: Option<usize> = None;
 
     let mut message: Option<String> = None;
@@ -41,6 +44,7 @@ async fn main() {
             current_step = 0;
             animation_started = false;
             timer = 0.0;
+            show_lines = false;
             dragged = None;
             message = None;
             message_timer = 0.0;
@@ -68,11 +72,15 @@ async fn main() {
             if points.is_empty() {
                 message = Some("Add some points first!".to_string());
                 message_timer = 2.0;
-            } else if points.len() >= 3 {
-                steps = build_steps(&points);
-                current_step = 0;
-                animation_started = true;
-                timer = 0.0;
+            } else {
+                show_lines = true;
+
+                if points.len() >= 3 {
+                    steps = build_steps(&points);
+                    current_step = 0;
+                    animation_started = true;
+                    timer = 0.0;
+                }
             }
         }
 
@@ -104,6 +112,7 @@ async fn main() {
             curve,
             current_step,
             animation_started,
+            show_lines,
             message.as_deref(),
         );
 

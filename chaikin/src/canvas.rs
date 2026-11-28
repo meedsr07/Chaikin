@@ -6,16 +6,14 @@ const POINT_RADIUS: f32 = 2.0;
 const DRAG_DISTANCE: f32 = 12.0;
 const TOTAL_STEPS: usize = 7;
 
-const POINT_COLOR: Color = YELLOW;
-const CURVE_COLOR: Color = SKYBLUE;
+const POINT_COLOR: Color = WHITE;
+const CURVE_COLOR: Color = WHITE;
 
-pub fn draw_canvas(control_points: &[Point], curve: &[Point], step: usize, animating: bool, message: Option<&str>) {
+pub fn draw_canvas(control_points: &[Point], curve: &[Point], step: usize, animating: bool, show_lines: bool, message: Option<&str>) {
     clear_background(BLACK);
 
-    if animating && step > 0 {
+    if show_lines {
         draw_curve(curve);
-    } else {
-        draw_curve(control_points);
     }
 
     draw_control_points(control_points);
